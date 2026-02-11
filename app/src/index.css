@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - KNOUX Brand */
+  --color-primary: #EFFF00;
+  --color-secondary: #00FF00;
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-text: #FFFFFF;
+  --color-text-muted: #888888;
+  
+  /* Status Colors */
+  --color-success: #00FF00;
+  --color-warning: #FFA500;
+  --color-error: #FF0000;
+  --color-info: #00BFFF;
+  
+  /* Heat Colors */
+  --heat-critical: #FF0000;
+  --heat-hot: #FFA500;
+  --heat-warm: #EFFF00;
+  --heat-cool: #90EE90;
+  --heat-cold: #87CEEB;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(239, 255, 0, 0.2);
+  --glass-blur: blur(10px);
+  
+  /* Shadows */
+  --neon-shadow-yellow: 0 0 20px rgba(239, 255, 0, 0.5);
+  --neon-shadow-green: 0 0 20px rgba(0, 255, 0, 0.5);
+  --neon-text-yellow: 0 0 10px rgba(239, 255, 0, 0.8);
+  
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Neue Montreal', 'Space Grotesk', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Glass Card */
+  .glass-card {
+    @apply relative overflow-hidden;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(239, 255, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  /* Neon Button */
+  .neon-button {
+    @apply relative px-6 py-3 font-bold text-black transition-all duration-300;
+    background: var(--color-primary);
+    border-radius: var(--radius);
+    box-shadow: var(--neon-shadow-yellow);
+  }
+  
+  .neon-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(239, 255, 0, 0.8);
+  }
+  
+  .neon-button-outline {
+    @apply relative px-6 py-3 font-bold transition-all duration-300;
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: var(--radius);
+  }
+  
+  .neon-button-outline:hover {
+    background: var(--color-primary);
+    color: black;
+    box-shadow: var(--neon-shadow-yellow);
+  }
+  
+  /* Neon Text */
+  .neon-text {
+    color: var(--color-primary);
+    text-shadow: var(--neon-text-yellow);
+  }
+  
+  .neon-text-green {
+    color: var(--color-secondary);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+  }
+  
+  /* Progress Ring */
+  .progress-ring-circle {
+    transition: stroke-dashoffset 0.5s ease;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+  
+  /* Heat Colors */
+  .heat-critical { background: var(--heat-critical); }
+  .heat-hot { background: var(--heat-hot); }
+  .heat-warm { background: var(--heat-warm); }
+  .heat-cool { background: var(--heat-cool); }
+  .heat-cold { background: var(--heat-cold); }
+  
+  /* Status Badges */
+  .badge-ready {
+    @apply px-2 py-1 text-xs font-bold rounded;
+    background: rgba(0, 255, 0, 0.2);
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+  }
+  
+  .badge-partial {
+    @apply px-2 py-1 text-xs font-bold rounded;
+    background: rgba(239, 255, 0, 0.2);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+  
+  .badge-stub {
+    @apply px-2 py-1 text-xs font-bold rounded;
+    background: rgba(255, 165, 0, 0.2);
+    color: var(--color-warning);
+    border: 1px solid var(--color-warning);
+  }
+  
+  .badge-dead {
+    @apply px-2 py-1 text-xs font-bold rounded;
+    background: rgba(255, 0, 0, 0.2);
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(239, 255, 0, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(239, 255, 0, 0.8); }
+  }
+  
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  @keyframes gridMove {
+    from { transform: translate(0, 0); }
+    to { transform: translate(50px, 50px); }
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .animate-pulse-neon {
+    animation: pulse 2s infinite;
+  }
+  
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ccff00;
+  }
+  
+  /* Grid Background */
+  .grid-bg {
+    background-image: 
+      linear-gradient(rgba(239, 255, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(239, 255, 0, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  /* Upload Zone */
+  .upload-zone {
+    @apply border-2 border-dashed border-yellow-400/30 rounded-xl p-12 text-center transition-all duration-300;
+    background: rgba(239, 255, 0, 0.02);
+  }
+  
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--color-primary);
+    background: rgba(239, 255, 0, 0.05);
+    box-shadow: var(--neon-shadow-yellow);
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Code Font */
+code, pre, .code-font {
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
